@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nội Dung Cuộc Họp - 12/8/2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* New Feng Shui inspired color palette */
+            --gold-light: #FFD700;
+            --gold-dark: #B8860B;
+            --pearl-white: #FDFDFA;
+            --warm-beige: #F5F5DC;
+            --black-text: #222;
+            --shadow-gold: rgba(255, 215, 0, 0.2);
+            --semi-transparent-white: rgba(255, 255, 255, 0.4);
+        }
+
+        /* General & Layout */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--black-text);
+            /* New gradient for a luxurious feel */
+            background: linear-gradient(135deg, var(--warm-beige) 0%, var(--pearl-white) 50%, var(--gold-light) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        /* Central Card with gold and pearl effects */
+        .fengshui-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 25px;
+            /* New golden border effect */
+            border: 2px solid var(--gold-light);
+            box-shadow: 0 10px 40px var(--shadow-gold), 0 0 50px rgba(255, 255, 255, 0.8) inset;
+            padding: 40px;
+            max-width: 1000px;
+            width: 100%;
+            z-index: 2;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        
+        /* New Water Droplets Effect - now with a pearl-like sheen */
+        .pearl-droplet-container {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4));
+            border-radius: 50% 30% 60% 40% / 50% 60% 40% 50%;
+            z-index: -1;
+            box-shadow: 5px 5px 25px rgba(0, 0, 0, 0.15);
+            animation: droplet-flow 15s linear infinite alternate;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .pearl-droplet-container::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            top: 15px;
+            left: 20px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.9) inset;
+        }
+        @keyframes droplet-flow {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Typography & Interactive elements */
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--black-text);
+            /* Gold foil text effect */
+            background: linear-gradient(45deg, var(--gold-light), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: var(--black-text);
+            border-left: 5px solid var(--gold-light);
+            padding-left: 15px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        p, ul, li {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--black-text);
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        /* Golden bullet points */
+        li::before {
+            content: '\2022'; /* Unicode for a solid circle */
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-light);
+            font-size: 1.5rem;
+        }
+        
+        /* Updated hover effect */
+        li:hover {
+            transform: translateX(5px);
+            font-weight: 600;
+            color: var(--gold-dark);
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Sub-list styling */
+        .sub-list {
+            margin-top: 8px;
+            padding-left: 20px;
+        }
+        
+        .sub-list li {
+            font-size: 1rem;
+        }
+
+        /* Collapsible Sections & Scrollbar */
+        .collapsible-section {
+            border-radius: 15px;
+            margin-top: 25px;
+            padding: 20px;
+            background: var(--semi-transparent-white);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .collapsible-section:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2), 0 0 10px rgba(255, 215, 0, 0.3) inset;
+        }
+        
+        .collapsible-section > summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .collapsible-section > summary h2 {
+            margin: 0;
+            border-left: none;
+            padding-left: 0;
+            flex-grow: 1;
+        }
+        
+        .collapsible-section > summary::after {
+            content: '▼';
+            font-size: 1.2rem;
+            color: var(--gold-dark);
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible-section[open] > summary::after {
+            content: '▲';
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            padding-top: 20px;
+            max-height: 80vh; 
+            overflow-y: auto;
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+                margin-top: 25px;
+            }
+
+            .fengshui-card {
+                padding: 25px;
+            }
+
+            li {
+                padding-left: 25px;
+                font-size: 1rem;
+            }
+
+            li::before {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Golden Sparkling Lights -->
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+
+    <div class="container">
+        <div class="glass-card">
+            <!-- Water Droplets effect container -->
+            <div class="water-droplet-container"></div>
+            
+            <h1>NỘI DUNG LÀM VIỆC SÁNG NGÀY 12/8/2025</h1>
+
+            <hr>
+
+            <!-- Collapsible Section I -->
+            <details open class="collapsible-section">
+                <summary>
+                    <h2>I. Các Ban/Đơn vị được giao chủ trì xây dựng các quy trình nghiệp vụ đã trình bày</h2>
+                </summary>
+                <div class="collapsible-content">
+                    <ul>
+                        <li>
+                            1. Đối với 6 quy trình quản lý thuế theo đối tượng
+                            <ul class="sub-list">
+                                <li>Quy trình nghiệp vụ Khung mức 1 (là quy trình gồm đầy đủ 6 nghiệp vụ quản lý thuế (theo chức năng) và với mỗi nghiệp vụ sẽ gồm các bước thực hiện, trong đó xác định yêu cầu hệ thống xử lý tự động hoặc cán bộ thuế thực hiện; yêu cầu về thông tin, CSDL, kết nối cần thiết</li>
+                                <li>Quy trình nghiệp vụ Khung mức 2: căn cứ Quy trình nghiệp vụ Khung mức 1 để thiết kế Quy trình nghiệp vụ Khung mức 2. Theo đó, cụ thể hoá các bước nghiệp vụ đối với 6 đối tượng trên cơ sở chính sách, quy định khác nhau của mỗi đối tượng</li>
+                                <li>Quy trình nghiệp vụ Khung mức 1, mức 2 là căn cứ để xây dựng quy trình chí tiết thống nhất và làm căn cứ để thiết kế hệ thống CNTT tổng thể.</li>
+				<li>Đề xuất 1 hệ thống cho CBT để quản lý toàn bộ các công việc cần xử lý theo các nghiệp vụ (làm căn cứ để triển khai đánh giá hiệu suất, hiệu quả làm việc của CQT, cán bộ thuế)</li>
+				<li>Xây dựng CSDL quản lý thuế, hồ sơ tuân thủ NNT, đánh giá của NNT đối với mỗi TTHC</li>
+                            </ul>
+                        </li>
+                        <li>2. Quy trình rủi ro, quy trình tuân thủ tổng thể: Trình bày các bước quy trình từ thu thập dữ liệu, phân tích xác định trường hợp rủi ro (mang tính nguyên tắc)</li>
+                        <li>3. Quy trình kiểm tra tổng thể: Gồm các bước áp dụng chung cho các đối tượng</li>
+                        <li>4. Quy trình kết nối trao đổi thông tin dữ liệu: qua quy chế, qua thu thập từ dữ liệu công cộng, từ mua thông tin,…</li>
+			<li>5. Hiện trạng hệ thống CNTT, định hướng kiến trúc và kế hoạch triển khai hệ thống CNTT mới</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- Collapsible Section II -->
+            <details class="collapsible-section">
+                <summary>
+                    <h2>II. Ý kiến Lãnh đạo gợi ý thảo luận cho buổi chiều ngày 12/8/2025</h2>
+                </summary>
+                <div class="collapsible-content">
+                    <ul>
+                        <li>
+                            1. Về khung quy trình nghiệp vụ quản lý đối tượng NNT (mức 1, và mức 2)
+                            <ul class="sub-list">
+                                <li>Đã đầy đủ các nghiệp vụ quản lý thuế và các bước nghiệp vụ chung?</li>
+                                <li>Đã cơ bản đáp ứng được yêu cầu: i) Quản lý theo đối tượng, (ii) Xử lý tự động hóa tối đa, (iii) Trên nguyên tắc quản lý rủi ro chưa?</li>
+                                <li>Riêng quy trình QLT DNL cần làm rõ yêu cầu kết nối dữ liệu tự động, tiêu chí xác định DNL (doanh thu, vốn,....)</li>
+                                <li>Nghiên cứu Quy trình quản lý thuế DNL và quản lý thuế TMĐT là quy trình hướng dẫn chung toàn ngành, không chỉ áp dụng đối với NNT thuộc Chi cục Thuế DNL, CCT TMĐT quản lý để triển khai thống nhất trong toàn ngành</li>
+                                <li>Nghiên cứu bổ sung các trường hợp NNT có phát sinh hoạt động kinh doanh trên phạm vi toàn quốc hoặc có nhiều các khoản thu do nhiều CQT quản lý.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            2. Về quy trình tuân thủ, quản lý rủi ro tổng thể
+                            <ul class="sub-list">
+                                <li>Nghiên cứu kinh nghiệm quốc tế (IMF, WB, OECD) để thiết kế cơ chế tuân thủ phù hợp. Theo đó:</li>
+                                <li>Cần bổ sung nội dung cụ thể hơn về cách thức phân nhóm NNT theo chiều ngang (ngành nghề, doanh thu, vốn hay số thuế phải nộp) và mức độ tuân thủ theo chiều dọc (hình tháp: NNT tuân thủ tự nguyện/hoàn toàn; NNT tuân thủ nhưng chưa hiểu rõ về chính sách pháp luật dẫn đến không tuân thủ, NNT tuân thủ miễn cưỡng, NNT cố tình không tuân thủ. </li>
+                                <li>Trên cơ sở phân nhóm NNT, bổ sung các nội dung quản lý thuế đối với từng nhóm đối tượng (kết hợp với các chức năng quản lý thuế theo đối tượng)</li>
+                            </ul>
+                        </li>
+                        <li>
+                            3. Quy trình Kiểm tra tổng thể
+                            <ul class="sub-list">
+                                <li>Ban kiểm tra đang đề xuất không có phân biệt giữa các bước kiểm tra theo đối tượng, từng trường hợp cụ thể thì mới có sự khác nhau -> Nghiên cứu cần thiết bổ sung quy trình mức 2 để áp dụng riêng cho 6 đối tượng NNT (tương tự quy trình quản lý đối tượng tượng mức 2)</li>
+                                <li>Nghiên cứu phương án DN có quyền chọn hình thức kiểm tra (trực tiếp/online), quy định rõ về quyền chỉnh sửa dữ liệu, quyền truy cập nhật ký đoàn của trưởng đoàn và các thành viên đoàn</li>
+                            </ul>
+                        </li>
+                        <li>4. Các đơn vị báo cáo thêm về việc xây dựng các quy trình quản lý nội bộ</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </div>
+</body>
+</html>
